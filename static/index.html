@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Lab — локальное обезличивание</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<script defer src="/excel.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark">P</span><div><strong>Privacy Lab</strong><small>Лаборатория финансовой безопасности</small></div></div><div id="status" class="status">Проверяем движок…</div></header>
+<main>
+<div class="intro"><div><h1>Обезличивание данных</h1><p>Проверьте, какие сведения можно скрыть перед передачей документа.</p></div><span class="local">Локальный режим · 127.0.0.1</span></div>
+<div id="engine-note" class="notice" role="status">Подключение к локальному сервису…</div>
+<nav class="tabs" aria-label="Режим обработки"><button class="tab active" id="tab-text" aria-pressed="true">Текст</button><button class="tab" id="tab-excel" aria-pressed="false">Excel</button></nav>
+<div id="text-panel">
+<div class="controls"><div><label for="method">Способ обработки</label><select id="method"><option value="replace">Замена типом данных</option><option value="remove">Удаление</option><option value="mask">Маскирование</option><option value="token">Токенизация в пределах документа</option></select></div><button id="example" class="secondary">Учебный пример</button><button id="clear" class="quiet">Очистить</button></div>
+<div class="workspace">
+<section class="pane"><div class="pane-head"><h2>Исходный текст</h2><span id="length">0 символов</span></div><textarea id="source" maxlength="50000" spellcheck="false" autocomplete="off" placeholder="Вставьте синтетический текст для проверки…"></textarea><div class="pane-foot"><span>Только учебные данные</span><button id="process" class="primary">Обезличить</button></div></section>
+<section class="pane output"><div class="pane-head"><h2>После обработки</h2><span id="result-state">Нет результата</span></div><textarea id="result" readonly placeholder="Здесь появится обработанный текст"></textarea><div class="pane-foot"><span id="result-length"></span><button id="copy" class="secondary" disabled>Копировать</button></div></section>
+</div>
+<div id="error" class="error" role="alert" hidden></div>
+<section class="summary"><div class="summary-count"><span>Найденные совпадения</span><strong id="total">—</strong></div><div class="categories"><h2>Категории</h2><div id="types">Запустите обработку, чтобы увидеть результат.</div></div></section>
+</div>
+<section id="excel-panel" hidden>
+ <div class="excel-top">
+  <div class="file-zone"><div class="sheet-mark">X</div><div><h2>Загрузите Excel</h2><p>Только .xlsx · до 8 МБ · первая строка — заголовки</p><label class="file-button" for="excel-file">Выбрать файл</label><input id="excel-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><button class="secondary" id="excel-example">Учебный Excel</button><span id="excel-filename" class="file-name"></span></div></div>
+  <aside class="excel-note"><strong>Новый файл без служебных данных</strong><p>Экспортируется один видимый лист. Скрытые строки и столбцы исключаются; формулы, стили, метаданные и ссылки не переносятся. Формулы заменяются последними сохранёнными значениями (при их отсутствии — пустые ячейки). Даты могут экспортироваться как числовые значения Excel.</p></aside>
+ </div>
+ <div id="excel-error" class="error" role="alert" hidden></div>
+ <div id="excel-config" hidden>
+  <div class="excel-meta"><div><label for="excel-sheet">Лист</label><select id="excel-sheet"></select></div><div><label for="excel-header">Строка заголовков</label><input type="number" min="1" max="10001" value="1" id="excel-header"></div><button id="excel-inspect" class="secondary">Обновить столбцы</button><span id="excel-row-count"></span></div>
+  <div id="excel-warnings" class="notice" hidden></div>
+  <div class="config-head"><div><h2>Выберите столбцы и способы обработки</h2><p>Необработанные столбцы и заголовки сохраняются без изменений.</p></div><button id="excel-suggest" class="secondary">Выбрать типичные ПД</button></div>
+  <div class="column-scroll"><table class="column-table"><thead><tr><th>Столбец</th><th>Заполнено</th><th>Способ обработки</th></tr></thead><tbody id="excel-columns"></tbody></table></div>
+  <div class="excel-action"><span id="excel-selected">0 столбцов изменено</span><button id="excel-download" class="primary" disabled>Обработать и скачать .xlsx</button></div>
+  <div id="excel-success" class="notice ready" role="status" hidden></div>
+ </div>
+</section>
+<p class="footnote">Учебный прототип, не система соответствия 152-ФЗ. Возможны пропуски и ложные совпадения. Итог не подтверждает безопасность передачи. Текст не сохраняется приложением в файл; не используйте реальные персональные данные.</p>
+</main>
+</body></html>
